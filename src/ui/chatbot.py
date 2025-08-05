@@ -16,7 +16,7 @@ if "pending_bot_reply" not in st.session_state:
     st.session_state.pending_bot_reply = False
 
 
-st.markdown("### 🤖 Q-SPARC Chatbot")
+st.markdown("### 🤖 Ask Q-SPARC, Know More.")
 
 # Display Chat History
 with st.container():
@@ -59,6 +59,8 @@ with st.container():
                             print(last_part)  # 输出: neuron-type-keast-3
                             df.at[index, col] = f'<a class="custom-link" href="{row[col]}" target="_blank">{last_part}</a>'
 
+                # Set index to start from 1
+                df.index = df.index + 1
                 # Render the table with HTML links
                 st.markdown(df.to_html(classes='custom-table', escape=False, index=True), unsafe_allow_html=True)
             elif msg["type"] == "image":
@@ -80,6 +82,13 @@ with st.container():
 with st.form(key="chat_form", clear_on_submit=True):
     user_input = st.text_area("Your message", height=100, label_visibility="collapsed")
     submitted = st.form_submit_button("Send")
+
+# user_input = st.chat_input("How can I help you today?")
+#
+# if user_input:
+#     st.session_state.chat_history.append({"role": "user", "type": "text", "content": user_input})
+#     st.session_state.pending_bot_reply = True
+#     st.rerun()
 
 if submitted and user_input.strip() != "":
     # Append user message and trigger bot reply
