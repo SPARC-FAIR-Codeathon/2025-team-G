@@ -111,142 +111,6 @@ if st.session_state.pending_bot_reply:
         if response.status_code == 200:
             result = response.json()
             print(f"response.result = {result}")
-
-            result = """{
-            "flatmap_metadata":"http://images.cocodataset.org/val2017/000000039769.jpg",
-    "generated_text": "The table below summarizes recent gene expression levels across multiple cell types.",
-    "table_data": {
-        "head": [
-            "Neuron_ID",
-            "A_L1_ID",
-            "A_L1",
-            "A_L2_ID",
-            "A_L2",
-            "A_L3_ID",
-            "A_L3",
-            "A_ID",
-            "A",
-            "C_ID",
-            "C",
-            "C_Type",
-            "B_ID",
-            "B",
-            "Target_Organ_IRI",
-            "Target_Organ"
-        ],
-        "rows": [
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://uri.interlex.org/base/ilx_0793559",
-                "bladder nerve",
-                "nerve",
-                "http://purl.obolibrary.org/obo/UBERON_0001258",
-                "neck of urinary bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ],
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://uri.interlex.org/base/ilx_0793559",
-                "bladder nerve",
-                "nerve",
-                "http://uri.interlex.org/base/ilx_0738433",
-                "Dome of the Bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ],
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0005303",
-                "hypogastric nerve",
-                "nerve plexus",
-                "http://purl.obolibrary.org/obo/UBERON_0001258",
-                "neck of urinary bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ],
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0005303",
-                "hypogastric nerve",
-                "nerve plexus",
-                "http://uri.interlex.org/base/ilx_0738433",
-                "Dome of the Bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ],
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0016508",
-                "pelvic ganglion",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0001258",
-                "neck of urinary bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ],
-            [
-                "http://uri.interlex.org/tgbugs/uris/readable/neuron-type-keast-3",
-                "http://purl.obolibrary.org/obo/UBERON_0000045",
-                "ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0003964",
-                "prevertebral ganglion",
-                "N/A",
-                "N/A",
-                "http://purl.obolibrary.org/obo/UBERON_0005453",
-                "inferior mesenteric ganglion",
-                "http://purl.obolibrary.org/obo/UBERON_0016508",
-                "pelvic ganglion",
-                "ganglion",
-                "http://uri.interlex.org/base/ilx_0738433",
-                "Dome of the Bladder",
-                "http://purl.obolibrary.org/obo/UBERON_0001556",
-                "lower urinary tract"
-            ]
-        ]
-    }
-}"""
-
             try:
                 result = json.loads(result)
                 print("Converted JSON:", result)
@@ -265,11 +129,11 @@ if st.session_state.pending_bot_reply:
                     "type": "table",
                     "content": table_data
                 })
-            st.session_state.chat_history.append({
-                "role": "bot",
-                "type": "image",
-                "content": flatmap_metadata
-            })
+            # st.session_state.chat_history.append({
+            #     "role": "bot",
+            #     "type": "image",
+            #     "content": flatmap_metadata
+            # })
 
         else:
             error_msg = f"❌ Server Error {response.status_code}: {response.text}"
